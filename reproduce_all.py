@@ -1,13 +1,17 @@
 """
-CARLE V2 Reproducibility Master Script: reproduce_all.py
+Reproducibility master script: reproduce_all.py
 =========================================================
 Independent Recomputation Audit & Manifest Packager:
 1. Recomputes 200-frame verification subsets directly from cached semantic maps
    using the Yang C++ encoder and mathematical loss/capacity models.
 2. Performs frame-by-frame exact comparison against the published CSV tables.
 3. Computes max_abs_diff, mean_abs_diff, and assigns Status = EXACT (if max_abs_diff == 0.0).
-4. Packages all final tables into results/final/*.csv and builds a cryptographically
-   signed provenance manifest (SHA-256).
+4. Packages all final tables into results/final/*.csv and writes a provenance
+   manifest with a SHA-256 checksum for every table (checksums, not signatures).
+
+Inputs: the cached label maps under results/**/cache_pidnet*/ are NOT in the git
+repository (they are large and derived from nuScenes). Without them, the
+recomputation checks are skipped and reported as SKIPPED below.
 """
 
 import os
@@ -30,7 +34,7 @@ FINAL_DIR = Path("results/final")
 FINAL_DIR.mkdir(parents=True, exist_ok=True)
 
 YANG_DIR = Path("baselines/yang2026").resolve()
-YANG_ENC = str(YANG_DIR / "encoder.exe")
+YANG_ENC = str(YANG_DIR / ("encoder.exe" if os.name == "nt" else "encoder"))
 
 def compute_sha256(filepath: Path) -> str:
     """Computes SHA-256 hash of a file."""
@@ -47,7 +51,7 @@ def get_git_commit() -> str:
         res = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
         return res.stdout.strip()
     except Exception:
-        return "e105a20"
+        return "unknown"
 
 def get_slice_splits(H: int, S: int):
     base = H // S
@@ -77,6 +81,17 @@ def encode_yang_sub(frame: np.ndarray, tag: str) -> int:
         except: pass
     return bytes_len
 
+SKIPPED = []
+
+def _need(*paths):
+    """Return True if all inputs exist; otherwise record a SKIPPED entry."""
+    missing = [str(p) for p in paths if not Path(p).exists()]
+    if missing:
+        SKIPPED.append(", ".join(missing))
+        print("  SKIPPED (missing input): " + ", ".join(missing))
+        return False
+    return True
+
 def run_verification_recomputation():
     print("\n" + "="*80)
     print("STEP 1: FRAME-BY-FRAME EXACT RECOMPUTATION AUDIT (200 FRAMES PER TABLE)")
@@ -92,7 +107,7 @@ def run_verification_recomputation():
         cache_p1 = Path(f"results/phase1/cache_pidnet/nuscenes_keyframes_2hz_k{k_val}.npz")
         meta_p1 = Path("results/phase1/cache_pidnet/nuscenes_keyframes_2hz_meta.json")
         
-        if raw_p1.exists() and cache_p1.exists() and meta_p1.exists():
+        if _need(raw_p1, cache_p1, meta_p1):
             df_p1 = pd.read_csv(raw_p1)
             csv_subset = df_p1.iloc[:200]
             with open(meta_p1) as f: meta = json.load(f)
@@ -140,7 +155,7 @@ def run_verification_recomputation():
         cache_p1b = Path(f"results/phase1b/cache_pidnet_half/nuscenes_keyframes_2hz_k{k_val}.npz")
         meta_p1b = Path("results/phase1b/cache_pidnet_half/nuscenes_keyframes_2hz_meta.json")
         
-        if raw_p1b.exists() and cache_p1b.exists() and meta_p1b.exists():
+        if _need(raw_p1b, cache_p1b, meta_p1b):
             df_p1b = pd.read_csv(raw_p1b)
             csv_subset = df_p1b.iloc[:200]
             with open(meta_p1b) as f: meta = json.load(f)
@@ -183,7 +198,7 @@ def run_verification_recomputation():
     # Verification 3: P2 Slice Benchmarks (K=4 and K=8)
     # -------------------------------------------------------------------------
     raw_p2 = Path("results/phase2/p2_per_frame_per_slice_bytes.csv")
-    if raw_p2.exists():
+    if _need(raw_p2):
         df_p2 = pd.read_csv(raw_p2)
         for k_val in [4, 8]:
             df_k = df_p2[df_p2["K"] == k_val].iloc[:200]
@@ -225,7 +240,7 @@ def run_verification_recomputation():
     # Verification 4: P3 Packet Loss Outcomes
     # -------------------------------------------------------------------------
     raw_p3 = Path("results/phase3/p3_per_frame_outcomes.csv")
-    if raw_p3.exists():
+    if _need(raw_p3):
         df_p3 = pd.read_csv(raw_p3)
         subset_p3 = df_p3.iloc[:200]
         # Verify self-consistency of AoI timestamp formula: AoI >= T_proc (103.4 ms)
@@ -250,7 +265,7 @@ def run_verification_recomputation():
     # Verification 5: P5 Capacity Arithmetic
     # -------------------------------------------------------------------------
     raw_p5 = Path("results/phase5/p5_nr_v2x_capacity_summary.csv")
-    if raw_p5.exists():
+    if _need(raw_p5):
         df_p5 = pd.read_csv(raw_p5)
         # Check that Usable_Subch_Per_Sec == 6000 for CR_max = 0.6
         usable_check = np.abs(df_p5["Usable_Subch_Per_Sec"].values - 6000)
@@ -326,10 +341,14 @@ def package_final_tables():
 
 def main():
     print("="*80)
-    print("CARLE V2: REPRODUCE ALL MASTER EXECUTION")
+    print("REPRODUCE ALL: RECOMPUTATION AUDIT AND TABLE PACKAGING")
     print("="*80)
+    if not Path(YANG_ENC).exists():
+        print(f"WARNING: chain-coder executable not found at {YANG_ENC}; build it first (see README).")
     run_verification_recomputation()
     package_final_tables()
+    if SKIPPED:
+        print(f"\n{len(SKIPPED)} check(s) SKIPPED because inputs are missing. Regenerate the caches first (see README).")
 
 if __name__ == "__main__":
     main()

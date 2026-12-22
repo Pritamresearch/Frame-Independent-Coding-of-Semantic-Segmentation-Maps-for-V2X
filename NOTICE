@@ -1,0 +1,29 @@
+Third-Party Software and Dataset Notices
+========================================
+
+1. Extended Chain Coder (Yang et al. 2026)
+   - Location: baselines/yang2026/
+   - Copyright (c) 2026, InterDigital
+   - Licence: BSD 3-Clause Licence (see baselines/yang2026/LICENSE).
+   - Patent notice: this software may be subject to InterDigital and other
+     third-party and contributor rights, including patent rights.
+
+2. PIDNet architecture and pretrained weights
+   - Source: https://github.com/XuJiacong/PIDNet
+   - Licence: MIT Licence.
+   - Not included in this repository; download the weights from the source.
+
+3. AutoNUE public code toolkit (used only by experimental branches for IDD)
+   - Source: https://github.com/AutoNUE/public-code
+   - Commit: 5d9a93beb176b03dd32c79ce050d0fbddc9acd00
+   - Purpose: official IDD label definitions and polygon rasterisation.
+   - Not included on the main branch.
+
+4. Datasets (evaluated locally, not redistributed)
+   - nuScenes: Copyright (c) Motional, CC BY-NC-SA 4.0. A small number of
+     sample images are included under results/review_round/E6/sample/ for
+     visual inspection, under the same licence.
+   - Cityscapes: Daimler AG, MPI Informatics, TU Darmstadt; non-commercial
+     research licence.
+   - IDD (Indian Driving Dataset): AutoNUE / IIIT Hyderabad; non-commercial
+     research licence.
