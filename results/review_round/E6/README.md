@@ -1,3 +1,5 @@
+> The images in `sample/` were removed in release v1.2-paper because they show nuScenes camera frames. `prepare_e6.py` makes them again.
+
 # E6: Precision and Recall of the Single-Class (48-bit) Flag
 
 ## Protocol & Status

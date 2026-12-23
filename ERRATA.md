@@ -1,5 +1,12 @@
 # Errata
 
+## Release v1.2-paper, 23 December 2026
+
+- **Added `results/review_round5`.** Loss rates from 1 to 50% and delay compensation at the receiver. The code was written and run by Claude (Anthropic).
+- **PyTorch version.** `requirements.txt` and the README named PyTorch 2.15.0 and torchvision 0.29.2. The runs used PyTorch 2.6.0+cu124 and torchvision 0.21.0+cu124, as the environment and `results/phase0/env.json` (PyTorch) show.
+- **Images of other datasets removed.** 220 images showed camera frames of Cityscapes, IDD or nuScenes: `results/setup/smoke_*`, `results/phase0/cityscapes_pairs/` and `results/review_round/E6/sample/`. Obtain the datasets from their maintainers and run the scripts to make them again.
+- **Dashcam clips.** They were recorded by the authors.
+
 ## Release v1.1-paper, 23 December 2026
 
 These corrections follow a check of the released files against their raw data. The checks and the corrected files were prepared with Claude (Anthropic) and must be reviewed by the authors.
@@ -22,6 +29,4 @@ These corrections follow a check of the released files against their raw data. T
 ### Known and still open
 
 - `results/final/night_speckle_analysis.csv` and `sweep_scenes_day_night_and_histograms.csv` disagree on the share of non-"other" pixels in some night scenes. The manuscript does not use these shares.
-- `results/phase0/env.json` records PyTorch 2.6.0+cu124, while `requirements.txt` pins 2.15.0. The authors must confirm which was used.
-- The source and licence of the dashcam clips are not documented.
 - FLIF, HEVC-SCC, JBIG1, JBIG2 and the inter-frame coders of Yang et al. have not been run.

@@ -56,8 +56,8 @@ shapely==2.2.0
 sympy==1.14.0
 termcolor==3.3.0
 threadpoolctl==3.8.0
-torch==2.15.0
-torchvision==0.29.2
+torch==2.6.0
+torchvision==0.21.0
 tqdm==4.70.1
 typing_extensions==4.16.0
 tzdata==2026.6

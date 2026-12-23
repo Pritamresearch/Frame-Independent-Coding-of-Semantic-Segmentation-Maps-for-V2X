@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-brightgreen.svg)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-orange.svg)
-![PyTorch 2.15](https://img.shields.io/badge/PyTorch-2.15-red.svg)
+![PyTorch 2.6](https://img.shields.io/badge/PyTorch-2.6-red.svg)
 ![CUDA 12.4](https://img.shields.io/badge/CUDA-12.4-green.svg)
 
 Code, benchmark scripts and per-frame results for the manuscript
@@ -13,7 +13,7 @@ Code, benchmark scripts and per-frame results for the manuscript
 > School of Computer Engineering, Kalinga Institute of Industrial Technology, Bhubaneswar, India
 > Contact: `pritam23@ieee.org`
 
-The code version cited in the manuscript is the tag **`v1.1-paper`**. It corrects several files of `v1.0-paper`; see [ERRATA.md](ERRATA.md).
+The code version cited in the manuscript is the tag **`v1.2-paper`**. It adds review round 5 and corrects earlier releases; see [ERRATA.md](ERRATA.md).
 
 ---
 
@@ -27,7 +27,7 @@ Connected vehicles can share camera views as semantic segmentation maps, which a
 
 1. **Bit cost.** Context-adaptive chain coding (Yang et al., 2026) needs **2.65 kb** per frame at K = 4 and 5.44 kb at K = 8, 2.7 and 2.3 times less than JPEG-XL lossless and 4.6 times less than JPEG-LS.
 2. **Temporal redundancy is modest.** The previous frame saves a pixel-context coder (SemCM) **8.2%** at K = 4 and 5.2% at K = 8 on held-out scenes, and a stronger context-mixing coder 8.1% and 4.7%. Chain coding without any temporal context is still smaller than both.
-3. **Packet loss.** At 10% random loss, frame-independent coding keeps **99.4%** pixel accuracy and adds 9.2 ms of mean age of information (AoI). Prediction from the previous frame with intra refresh every 10 frames falls to **95.9%** and adds 177.8 ms, for a saving of 5.3% of the bits. Prediction from the last intra frame keeps 98.6% but saves only 2.7%. These figures exclude processing delay.
+3. **Packet loss.** At 10% random loss, frame-independent coding keeps **99.4%** pixel accuracy and adds 9.2 ms of mean age of information (AoI). Prediction from the previous frame with intra refresh every 10 frames falls to **95.9%** and adds 177.8 ms, for a saving of 5.3% of the bits. Prediction from the last intra frame keeps 98.6% but saves only 2.7%. Independent frames stay the most accurate at every loss rate from 1 to 50%. These figures exclude processing delay: 167 ms later, the IoU of vulnerable road users is 0.22, and motion extrapolation at the receiver raises it only to 0.27.
 4. **Slicing.** Four slices per frame lower the 95th-percentile frame-average AoI under random loss (186.7 → 145.1 ms), but not the AoI of any pixel, and give no gain under 50–100 ms fading bursts. With one slice per transport block they cost 62% of sidelink capacity.
 5. **Failure modes.** At night the networks can collapse to single-class maps (48 bits with chain coding), so a cheap map can be a wrong map.
 6. **Sidelink capacity (analytic).** With 3GPP Release 16 assumptions (20 MHz, 30 kHz SCS, MCS 16, assumed usable share ρ = 0.6), one channel carries an estimated **367** four-class camera streams at 10 Hz with one frame per transport block, about **500** when each vehicle aggregates its six cameras, and 139 to 514 across the assumptions tested.
@@ -109,6 +109,7 @@ results/phase0 … phase5/ Benchmark outputs of the main pipeline
 results/review_round/    Review experiments E1–E9 (script, raw CSV and report in each folder)
 results/review_round2/   Review experiments X1–X5 (script, raw CSV and sanity check in each folder)
 results/review_round4/   Experiments Y1 (prediction structures, class IoU, delay) and Y2 (context-mixing coder)
+results/review_round5/   Loss rates from 1 to 50% and delay compensation at the receiver
 results/corrected/       Tables rebuilt from raw data by exp_31
 results/superseded/      Replaced files, kept for the record
 results/final/           Packaged tables and SHA-256 manifest written by reproduce_all.py
@@ -184,6 +185,6 @@ The manuscript is under review. Until it is published, please cite the code rele
   title        = {Frame-Independent Coding of Semantic Segmentation Maps for {V2X}: Code and Per-Frame Results},
   year         = {2026},
   howpublished = {\url{https://github.com/Pritamresearch/Frame-Independent-Coding-of-Semantic-Segmentation-Maps-for-V2X}},
-  note         = {Release v1.1-paper}
+  note         = {Release v1.2-paper}
 }
 ```
