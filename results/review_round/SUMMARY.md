@@ -1,3 +1,10 @@
+> **CORRECTED 23 December 2026 (release v1.1-paper).** Parts of this summary were wrong or are superseded; see `ERRATA.md` in the repository root.
+> - "Best temporal context saves at most 2.4%" is superseded. With leave-one-scene-out training the saving is 8.2% (K = 4) and 5.2% (K = 8): `results/final/temporal_ablation_summary.csv`.
+> - The "inter-frame contour coder" of E1 is a changed-pixel DEFLATE mode, not a contour coder. Its 0.67% and 0.87% savings came from comparing frame 0 of every stream with itself. Without frame 0 the mode costs 0.28% (K = 4) and 0.14% (K = 8) more bits.
+> - Capacity baseline: the share is 0.6, not 0.5. Intervals below were corrected from `E4/capacity_oat_summary.csv`.
+> - Random-loss mean age at 12 Hz is 112.5 ms, not 111.8 ms.
+> - Loss results used in the paper are those of `results/review_round2/X1` and `results/review_round4`.
+
 # CARLE V2 Review Round Experiments: Master Summary Report
 
 > **IMPORTANT SCIENTIFIC NOTICE & CONTRADICTIONS WITH PAPER DRAFT**:
@@ -6,7 +13,7 @@
 >    - At $K = 4$: Real temporal ratio is **0.9697** (3.03% bitrate saving).
 >    - At $K = 8$: Real temporal ratio is **1.0177** (-1.77% bitrate saving; temporal conditioning dilutes context frequencies and increases bit cost).
 > 3. **Paper Core Theses (CONFIRMED)**:
->    - *"Best temporal context saves at most 2.4%"*: **CONFIRMED**. Inter-frame contour coding (E1) achieves only **0.67% saving at $K=4$** and **0.87% saving at $K=8$**.
+>    - *"Best temporal context saves at most 2.4%"*: **NOT CONFIRMED (corrected 23 December 2026)**. Held-out training gives 8.2% (K = 4) and 5.2% (K = 8). The E1 changed-pixel mode costs 0.28% and 0.14% more bits.
 >    - *"Chain coding is 2.7 times smaller than JPEG-XL"*: **CONFIRMED** ($7,030.6 / 2,648.7 = 2.654\times \approx 2.7\times$ at $K=4$).
 >    - *"367 camera streams at 10 Hz"*: **CONFIRMED** (reproduced exactly under 3GPP TS 38.214 Table 5.1.3.1-1 MCS 16).
 >    - *"Slicing lowers the 95th-percentile frame-average AoI from 187 to 145 ms"*: **CONFIRMED** (under 12 Hz Bernoulli 10% packet loss).
@@ -20,9 +27,9 @@
 | **Burst-loss table cells ($T_B = 50$ ms)** | **CHANGED** | Mean: 111.6 ms<br>p95: 186.7 ms<br>p99: 186.7 ms | Mean: **114.2 ms** [113.8, 114.6]<br>p95: **186.7 ms**<br>p99: **270.1 ms** (at 12 Hz) | Discretization artifact in Phase 3 forced channel out of Bad state after 1 frame. Continuous-time channel restores true multi-frame fade tails. |
 | **Burst-loss table cells ($T_B = 100$ ms)** | **CHANGED** | Mean: 113.4 ms<br>p95: 186.7 ms<br>p99: 270.1 ms | Mean: **118.0 ms** [116.1, 120.2]<br>p95: **186.7 ms**<br>p99: **353.4 ms** (at 12 Hz) | Continuous-time physical channel model accounts for correlated fading across packet burst windows. |
 | **The "0.962" temporal scaling ratio** | **CHANGED** | 0.962 (fixed constant) | **0.9697** ($K=4$)<br>**1.0177** ($K=8$) | The 0.962 ratio was an artificial calibration artifact in `exp_29.py` line 80. Real empirical measurement yields 3.03% gain at $K=4$ and -1.77% gain at $K=8$. |
-| **"Best temporal context saves at most 2.4%"** | **CONFIRMED** | $\le 2.4\%$ savings | **0.67%** [0.59, 0.76]% (Contour K=4)<br>**0.87%** [0.81, 0.93]% (Contour K=8)<br>**3.03%** (SemCM K=4) | Reconfirmed across both pixel-context and contour-chain paradigms: temporal redundancy in driving segmentation is negligible ($\le 3.0\%$). |
+| **"Best temporal context saves at most 2.4%"** | **NOT CONFIRMED (corrected)** | 8.2% (K = 4), 5.2% (K = 8) | −0.28% [−0.32, −0.25] (changed-pixel mode, K = 4)<br>−0.14% [−0.17, −0.13] (K = 8) | Superseded by `review_round2/X2` and `review_round4/Y2`. |
 | **"Chain coding is 2.7 times smaller than JPEG-XL"** | **CONFIRMED** | 2.7 times smaller | **2.654$\times \approx 2.7\times$** (Yang: 2,648.7 bpf vs JXL-e9: 7,030.6 bpf) | Verified on full nuScenes sweep dataset (6,000 frames) at $K=4$. |
-| **"367 camera streams at 10 Hz"** | **CONFIRMED** | 367 streams | **367 streams** [95% CI: 351, 384] | Exact match under 3GPP TS 38.214 MCS 16 ($R=658/1024$, 16QAM, TBS=309 B, 10 PRB) and $\text{CR}_{\text{limit}} = 0.5$. |
+| **"367 camera streams at 10 Hz"** | **CONFIRMED** | 367 streams | **367 streams** [95% CI: 339, 401] | Exact match under 3GPP TS 38.214 MCS 16 ($R=658/1024$, 16QAM, TBS=309 B, 10 PRB) and $\text{CR}_{\text{limit}} = 0.6$. |
 | **"Slicing lowers 95th-percentile AoI from 187 to 145 ms"** | **CONFIRMED** | 187 ms $\to$ 145 ms | **186.7 ms $\to$ 145.1 ms** ($\Delta = -41.6$ ms) | Confirmed under 12 Hz Bernoulli 10% packet loss with $T_{\text{proc}} = 103.4$ ms. Whole frame drops require 83.3 ms retransmission; slicing updates partial frames. |
 
 ---
@@ -40,7 +47,7 @@
 - **Random Seeds**: Seeds 0, 1, 2, 3, 4 across all 60 streams $\times$ 100 frames ($N=30,000$ evaluations per condition).
 - **Runtime**: 4.8 seconds (simulation) + 18.2 seconds (empirical temporal measurement).
 - **Headline Numbers**:
-  - Continuous-time 12 Hz Bernoulli 10%: Whole frame Mean AoI = 111.8 ms, p95 = 186.7 ms, p99 = 270.1 ms.
+  - Continuous-time 12 Hz Bernoulli 10%: Whole frame Mean AoI = 112.5 ms, p95 = 186.7 ms, p99 = 270.1 ms.
   - Continuous-time 12 Hz Burst $T_B=50$ ms: Whole frame Mean AoI = 114.2 ms, p95 = 186.7 ms, p99 = 270.1 ms.
   - Continuous-time 12 Hz Burst $T_B=100$ ms: Whole frame Mean AoI = 118.0 ms, p95 = 186.7 ms, p99 = 353.4 ms.
   - Slicing ($S=4$) under $T_B=100$ ms: Mean AoI = 117.8 ms, p95 = 186.7 ms, p99 = 270.1 ms.
@@ -61,10 +68,10 @@
 - **Runtime**: 52.8 seconds.
 - **Headline Numbers**:
   - Intra Contour Baseline: $K=4$: 2,648.7 bpf [95% CI: 2,246.3, 3,039.2]; $K=8$: 5,441.0 bpf [4,642.1, 6,268.4].
-  - Inter-Frame Contour Coding: $K=4$: **2,630.9 bpf** [2,230.1, 3,020.1] (**0.67% saving** [0.59%, 0.76%]); $K=8$: **5,393.6 bpf** [4,599.8, 6,215.9] (**0.87% saving** [0.81%, 0.93%]).
-  - SemCM Extended Context ($F(t-2)$): 5,091.2 bpf (**-11.8% expansion** due to severe context dilution across 1,024 states).
-  - SemCM Change Flag ($\Delta_{t-1}$): 5,214.6 bpf (**-14.5% expansion**).
-- **Verdict**: **CONFIRMED**. Temporal redundancy provides $\le 0.87\%$ savings in contour coding.
+  - Changed-pixel mode, frame 0 excluded: $K=4$: 2,650.0 to 2,657.5 bpf (−0.28%); $K=8$: 5,440.1 to 5,447.9 bpf (−0.14%). Corrected; the first version reported savings.
+  - SemCM Extended Context ($F(t-2)$): 7,056.5 bpf against a spatial baseline of 6,161.8 (**14.5% larger**). Corrected from `E1/results.csv`.
+  - SemCM Change Flag ($\Delta_{t-1}$): 6,885.3 bpf (**11.7% larger**). Corrected from `E1/results.csv`.
+- **Verdict (corrected)**: this changed-pixel mode saves nothing. It says nothing about contour-based inter-frame coders.
 - **Deliverables**: `results/review_round/E1/results.csv`, `results/review_round/E1/report.md`, `results/review_round/E1/inter_frame_benchmark.py`.
 
 ---
@@ -98,9 +105,9 @@
 - **Grid Size**: $5 \times 5 \times 3 \times 2 = 150$ grid points $\times$ 2 codecs = 300 capacity evaluations with 10,000 bootstrap resamples.
 - **Runtime**: 4.5 seconds.
 - **Headline Numbers**:
-  - Baseline Operating Point (MCS 16, 20 MHz, $\rho = 0.5$, $H = 12$ B, $f = 10$ Hz):
-    - Yang ECC ($K=4$, $\overline{B} = 344$ B): **367 streams** [95% CI: 351, 384] (reproduces paper exactly).
-    - SemCM (a) ($K=4$, $\overline{B} = 582$ B): **249 streams** [95% CI: 236, 263].
+  - Baseline Operating Point (MCS 16, 20 MHz, $\rho = 0.6$, $H = 12$ B, $f = 10$ Hz):
+    - Yang ECC ($K=4$, $\overline{B} = 344$ B): **367 streams** [95% CI: 339, 401] (reproduces paper exactly).
+    - SemCM (a) ($K=4$, $\overline{B} = 582$ B): **249 streams** [95% CI: 227, 274].
   - Parameter Dominance (Elasticity $\eta = \frac{\Delta N / N_0}{\Delta \theta / \theta_0}$):
     1. Frame Rate $f$: $\eta = -1.00$ (halving $f$ to 5 Hz doubles capacity to 734 streams).
     2. Channel Busy Ratio Limit $\rho$: $\eta = +1.00$ ($\rho \in [0.3, 0.9] \implies N_{\text{max}} \in [183, 550]$ streams).

@@ -1,3 +1,5 @@
+> **Superseded in part (23 December 2026).** The temporal ratios here (0.9697 and 1.0177) come from front cameras only, with tables trained on fewer scenes. Use `results/final/temporal_ablation_summary.csv` and `results/review_round4/Y1`.
+
 # Experiment E7 Report: Verification of Burst-Loss Channel Simulation and Inter-Frame Scaling Ratio
 
 ## 1. Executive Summary & Verdict

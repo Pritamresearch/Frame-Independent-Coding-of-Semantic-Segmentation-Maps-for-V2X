@@ -8,12 +8,12 @@
 
 Code, benchmark scripts and per-frame results for the manuscript
 
-> **Frame-Independent Coding of Semantic Segmentation Maps for V2X: Bit Cost, Temporal Redundancy, Packet Loss and Sidelink Capacity**
+> **Sharing Compressed Camera Segmentation Maps Between Connected Vehicles Frame by Frame**
 > Pritam Chakraborty and Anjan Bandyopadhyay
 > School of Computer Engineering, Kalinga Institute of Industrial Technology, Bhubaneswar, India
 > Contact: `pritam23@ieee.org`
 
-The code version cited in the manuscript is the tag **`v1.0-paper`** (commit `5ad9b27f3c56`).
+The code version cited in the manuscript is the tag **`v1.1-paper`**. It corrects several files of `v1.0-paper`; see [ERRATA.md](ERRATA.md).
 
 ---
 
@@ -26,11 +26,11 @@ Connected vehicles can share camera views as semantic segmentation maps, which a
 ### Main findings (PIDNet-S, 450×800)
 
 1. **Bit cost.** Context-adaptive chain coding (Yang et al., 2026) needs **2.65 kb** per frame at K = 4 and 5.44 kb at K = 8, 2.7 and 2.3 times less than JPEG-XL lossless and 4.6 times less than JPEG-LS.
-2. **Temporal redundancy is modest.** A third of label changes revert within one frame. The best temporal context saves a pixel-context coder (SemCM) **8.2%** at K = 4 and 5.2% at K = 8 on held-out scenes, yet chain coding without any temporal context still needs **36 to 45% fewer bits** than that temporal coder.
-3. **Packet loss.** At 10% random loss, frame-independent coding keeps **99.4%** pixel accuracy and adds 9.2 ms of mean age of information (AoI). Inter-frame coding with intra refresh every 10 frames falls to **95.9%** and adds 177.8 ms.
+2. **Temporal redundancy is modest.** The previous frame saves a pixel-context coder (SemCM) **8.2%** at K = 4 and 5.2% at K = 8 on held-out scenes, and a stronger context-mixing coder 8.1% and 4.7%. Chain coding without any temporal context is still smaller than both.
+3. **Packet loss.** At 10% random loss, frame-independent coding keeps **99.4%** pixel accuracy and adds 9.2 ms of mean age of information (AoI). Prediction from the previous frame with intra refresh every 10 frames falls to **95.9%** and adds 177.8 ms, for a saving of 5.3% of the bits. Prediction from the last intra frame keeps 98.6% but saves only 2.7%. These figures exclude processing delay.
 4. **Slicing.** Four slices per frame lower the 95th-percentile frame-average AoI under random loss (186.7 → 145.1 ms), but not the AoI of any pixel, and give no gain under 50–100 ms fading bursts. With one slice per transport block they cost 62% of sidelink capacity.
 5. **Failure modes.** At night the networks can collapse to single-class maps (48 bits with chain coding), so a cheap map can be a wrong map.
-6. **Sidelink capacity (analytic).** With 3GPP Release 16 assumptions (20 MHz, 30 kHz SCS, MCS 16, assumed usable share ρ = 0.6), one channel carries an estimated **305 to 367** four-class camera streams with one frame per transport block, and about **500** when each vehicle aggregates its six cameras.
+6. **Sidelink capacity (analytic).** With 3GPP Release 16 assumptions (20 MHz, 30 kHz SCS, MCS 16, assumed usable share ρ = 0.6), one channel carries an estimated **367** four-class camera streams at 10 Hz with one frame per transport block, about **500** when each vehicle aggregates its six cameras, and 139 to 514 across the assumptions tested.
 
 ---
 
@@ -104,10 +104,13 @@ JBIG1 and JBIG2 could not be run in this environment (see `results/review_round*
 baselines/yang2026/      Chain coder of Yang et al. (2026), BSD 3-Clause (see its LICENSE)
 carle/                   Class mappings, PIDNet inference, SemCM and helper codecs
 configs/                 Field-clip metadata
-experiments/             Numbered pipeline scripts (exp_01 … exp_30)
+experiments/             Numbered pipeline scripts (exp_01 … exp_31)
 results/phase0 … phase5/ Benchmark outputs of the main pipeline
 results/review_round/    Review experiments E1–E9 (script, raw CSV and report in each folder)
 results/review_round2/   Review experiments X1–X5 (script, raw CSV and sanity check in each folder)
+results/review_round4/   Experiments Y1 (prediction structures, class IoU, delay) and Y2 (context-mixing coder)
+results/corrected/       Tables rebuilt from raw data by exp_31
+results/superseded/      Replaced files, kept for the record
 results/final/           Packaged tables and SHA-256 manifest written by reproduce_all.py
 tests/                   Unit tests (class mappings, codec round trips)
 legacy/                  Submodule: earlier conference code (Pritamresearch/carle-v2x)
@@ -181,6 +184,6 @@ The manuscript is under review. Until it is published, please cite the code rele
   title        = {Frame-Independent Coding of Semantic Segmentation Maps for {V2X}: Code and Per-Frame Results},
   year         = {2026},
   howpublished = {\url{https://github.com/Pritamresearch/Frame-Independent-Coding-of-Semantic-Segmentation-Maps-for-V2X}},
-  note         = {Release v1.0-paper, commit 5ad9b27f3c56}
+  note         = {Release v1.1-paper}
 }
 ```

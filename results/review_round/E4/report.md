@@ -1,3 +1,5 @@
+> **Correction (23 December 2026).** The MCS 10 rows use QPSK, R = 658/1024 (157 bytes). The correct entry is 16QAM, R = 340/1024 (161 bytes), which gives 227 streams for chain coding at K = 4 instead of 223. See `ERRATA.md`.
+
 # Experiment E4 Report: 3GPP NR-V2X Sidelink Capacity Sensitivity
 
 ## 1. Executive Summary & Headline Statement

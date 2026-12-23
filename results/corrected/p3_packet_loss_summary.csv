@@ -1,0 +1,25 @@
+K,channel,design,realised_packet_loss_pct,sent_kbps,sent_note,accuracy_pct,accuracy_ci95_hw,mean_aoi_ms,mean_aoi_ci95_hw,p95_aoi_ms,p99_aoi_ms,max_stale_ms,frames_in_sync_pct
+4,Bernoulli,chain_S1,9.918,32.936,"chain coder, measured slices",99.41,0.142,112.558,0.134,186.7,186.7,500.0,90.082
+4,Bernoulli,chain_S4,9.866,39.205,"chain coder, measured slices",99.414,0.14,112.515,0.106,145.1,165.8,500.0,66.008
+4,Bernoulli,chain_S8,9.88,47.486,"chain coder, measured slices",99.413,0.14,112.529,0.077,134.5,145.1,500.0,43.61
+4,Bernoulli,semcm_N10,9.918,52.782,counts reset at every refresh (review_round4/Y1),95.94,1.027,281.176,6.279,853.4,1520.1,4083.333,59.115
+4,Bernoulli,semcm_N30,9.918,52.023,counts reset at every refresh (review_round4/Y1),91.319,2.322,917.424,22.017,2520.1,4353.4,7416.667,32.219
+4,Bernoulli,semcm_N10_nack_fb0,9.9,51.963,lower bound: counts not reset after a repair,99.411,0.141,112.538,0.177,186.7,186.7,416.667,90.1
+4,Bernoulli,semcm_N10_nack_fb10,9.89,51.954,lower bound: counts not reset after a repair,99.345,0.158,114.258,0.172,186.7,270.1,500.0,89.26
+4,Bernoulli,semcm_N10_nack_fb30,9.901,51.93,lower bound: counts not reset after a repair,99.149,0.208,119.706,0.265,186.7,353.4,750.0,87.0
+4,Burst_TB50ms,chain_S1,9.891,32.936,"chain coder, measured slices",99.382,0.149,114.206,0.114,186.7,270.1,666.667,90.109
+4,Burst_TB50ms,chain_S4,9.931,39.205,"chain coder, measured slices",99.376,0.152,114.275,0.126,186.7,270.1,666.667,89.105
+4,Burst_TB50ms,chain_S8,9.878,47.486,"chain coder, measured slices",99.38,0.15,114.237,0.103,186.7,270.1,583.333,89.145
+4,Burst_TB50ms,semcm_N10,9.891,52.782,counts reset at every refresh (review_round4/Y1),96.323,0.925,266.761,4.08,853.4,1436.7,3250.0,62.977
+4,Burst_TB50ms,semcm_N30,9.891,52.023,counts reset at every refresh (review_round4/Y1),92.006,2.112,851.829,17.566,2520.1,4270.1,8166.667,37.142
+4,Burst_TB50ms,semcm_N10_nack_fb0,9.925,51.964,lower bound: counts not reset after a repair,99.378,0.152,114.293,0.182,186.7,270.1,666.667,90.075
+4,Burst_TB50ms,semcm_N10_nack_fb10,9.902,51.95,lower bound: counts not reset after a repair,99.319,0.166,115.854,0.332,186.7,270.1,833.333,89.382
+4,Burst_TB50ms,semcm_N10_nack_fb30,9.889,51.913,lower bound: counts not reset after a repair,99.151,0.209,120.839,0.353,270.1,353.4,1000.0,87.455
+4,Burst_TB100ms,chain_S1,9.918,32.936,"chain coder, measured slices",99.31,0.171,118.353,0.231,186.7,353.4,1083.333,90.082
+4,Burst_TB100ms,chain_S4,9.843,39.205,"chain coder, measured slices",99.316,0.17,118.323,0.602,186.7,353.4,1166.667,89.681
+4,Burst_TB100ms,chain_S8,9.913,47.486,"chain coder, measured slices",99.307,0.173,118.538,0.263,186.7,353.4,1166.667,89.595
+4,Burst_TB100ms,semcm_N10,9.918,52.782,counts reset at every refresh (review_round4/Y1),96.94,0.77,241.345,1.637,853.4,1436.7,4250.0,69.464
+4,Burst_TB100ms,semcm_N30,9.918,52.023,counts reset at every refresh (review_round4/Y1),93.065,1.842,742.376,8.898,2353.4,4103.4,8166.667,45.24
+4,Burst_TB100ms,semcm_N10_nack_fb0,9.89,51.961,lower bound: counts not reset after a repair,99.313,0.169,118.357,0.964,186.7,353.4,1083.333,90.11
+4,Burst_TB100ms,semcm_N10_nack_fb10,9.89,51.94,lower bound: counts not reset after a repair,99.267,0.182,119.867,1.139,186.7,436.7,1083.333,89.577
+4,Burst_TB100ms,semcm_N10_nack_fb30,9.893,51.894,lower bound: counts not reset after a repair,99.13,0.218,124.282,1.283,270.1,436.7,1083.333,88.132

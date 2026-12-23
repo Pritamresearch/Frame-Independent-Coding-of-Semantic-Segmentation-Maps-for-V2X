@@ -1,0 +1,3 @@
+K,frames,identical_frames,frames_where_changed_pixel_coding_won,intra_bits_per_frame,with_mode_bits_per_frame,saving_pct,ci95_low,ci95_high,scene_min,scene_max
+4,5940,72,0,2650.046,2657.464,-0.28,-0.316,-0.252,-0.402,-0.217
+8,5940,20,0,5440.053,5447.891,-0.144,-0.169,-0.125,-0.258,-0.103

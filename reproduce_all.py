@@ -302,15 +302,16 @@ def package_final_tables():
         ("Cool_Timing_Summary", Path("results/phase1/cool_timing_summary.csv"), "experiments/exp_18_cool_timing_pass.py"),
         ("GPU_Latency_Median_P95", Path("results/phase1/gpu_latency_median_p95.csv"), "experiments/exp_27_latency_isolation.py"),
         ("P2_Slice_Benchmark", Path("results/phase2/p2_slice_benchmark.csv"), "experiments/exp_20_p2_slices.py"),
-        ("P3_Packet_Loss_Summary", Path("results/phase3/p3_packet_loss_summary.csv"), "experiments/exp_25_p3_packet_loss_v3.py"),
-        ("P4_Latency_Budget_Summary", Path("results/phase4/p4_latency_budget_summary.csv"), "experiments/exp_22_p4_latency_budget.py"),
+        ("P3_Packet_Loss_Summary", Path("results/corrected/p3_packet_loss_summary.csv"), "experiments/exp_31_correct_final_tables.py"),
         ("P5_NR_V2X_Capacity_Summary", Path("results/phase5/p5_nr_v2x_capacity_summary.csv"), "experiments/exp_26_p5_capacity_v2.py"),
         ("P5_NR_V2X_Sensitivity", Path("results/phase5/p5_nr_v2x_sensitivity.csv"), "experiments/exp_26_p5_capacity_v2.py"),
         ("Sweep_Scenes_Day_Night_Histograms", Path("results/phase1/sweep_scenes_day_night_and_histograms.csv"), "experiments/exp_24_sweep_scene_analysis.py"),
         ("Night_Speckle_Analysis", Path("results/phase1/night_speckle_analysis.csv"), "experiments/exp_28_night_speckle_analysis.py"),
         ("Change_Statistics_K4", Path("results/phase1/change_statistics_k4_corrected.csv"), "experiments/exp_05_pairs_and_jitter.py"),
         ("Change_Statistics_K8", Path("results/phase1/change_statistics_k8_corrected.csv"), "experiments/exp_05_pairs_and_jitter.py"),
-        ("Temporal_Ablation_Summary", Path("results/phase1/compact_temporal_vs_semcm_summary.csv"), "experiments/exp_14_unified_freeze_benchmark.py")
+        ("Temporal_Ablation_Summary", Path("results/corrected/temporal_ablation_summary.csv"), "experiments/exp_31_correct_final_tables.py"),
+        ("PIDNet_Granularity_Bits", Path("results/corrected/pidnet_granularity_bits.csv"), "experiments/exp_31_correct_final_tables.py"),
+        ("E1_Changed_Pixel_Mode", Path("results/corrected/e1_changed_pixel_mode.csv"), "experiments/exp_31_correct_final_tables.py")
     ]
     
     for name, src, script in tables_to_copy:

@@ -1,0 +1,4 @@
+K=4 coded=32100 decode_fails=0
+K=8 coded=32100 decode_fails=0
+scenes: ten valid scenes asserted in report.py
+rows per K: 6000 (bits)

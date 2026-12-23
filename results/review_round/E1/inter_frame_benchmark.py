@@ -1,4 +1,7 @@
 """
+NOTE (23 Dec 2026): the coder called "inter-frame contour coder" below is a changed-pixel DEFLATE mode, and
+frame 0 of each stream is compared with itself. See report.md and ERRATA.md. The code is kept as it was run.
+
 E1: Full Inter-Frame Contour and SemCM Extended Context Benchmark
 ==================================================================
 Evaluates all 6,000 frames (60 streams x 100 frames) at K=4 and K=8:
